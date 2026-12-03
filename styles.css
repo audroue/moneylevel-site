@@ -1,0 +1,705 @@
+:root {
+  --ink: #0f1a14;
+  --ink-2: #4a5a51;
+  --ink-3: #7b8a82;
+  --line: #e7ece9;
+  --bg: #ffffff;
+  --tint: #f4f8f5;
+  --green: #1f8f4a;
+  --green-2: #2fae5f;
+  --brand: #d4800a;
+  --rule: #d3dad6; /* the steps line and the number circles */
+  --amber: #d99a1c;
+  --red: #c8323a;
+  --radius: 22px;
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--font);
+  color: var(--ink);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.5;
+}
+h1, h2, h3 { margin: 0; letter-spacing: -0.02em; line-height: 1.1; }
+p { margin: 0; }
+a { color: inherit; }
+
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+/* ---------- Nav ---------- */
+.nav {
+  position: sticky; top: 0; z-index: 10;
+  background: rgba(255,255,255,.82);
+  backdrop-filter: saturate(180%) blur(14px);
+  -webkit-backdrop-filter: saturate(180%) blur(14px);
+  border-bottom: 1px solid transparent;
+  transition: border-color .2s;
+}
+.nav.scrolled { border-bottom-color: var(--line); }
+.nav-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px; text-decoration: none; letter-spacing: -0.01em; color: var(--brand); }
+.brand-mark {
+  width: 24px; height: 24px; border-radius: 50%;
+  box-sizing: border-box;
+  border: 2px solid var(--brand);
+  background: linear-gradient(to top, var(--brand) 0 55%, #fff 55% 100%);
+}
+.wordmark { letter-spacing: -0.01em; }
+.wm-light { font-weight: 300; }
+.brand-sm { font-size: 15px; }
+.brand-sm .brand-mark { width: 18px; height: 18px; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 999px; font-weight: 600; text-decoration: none;
+  transition: transform .15s, background .15s;
+}
+.btn-sm { height: 36px; padding: 0 16px; font-size: 14px; }
+.btn-dark { background: var(--ink); color: #fff; }
+.btn-dark:hover { background: #24332b; }
+.btn-arrow { width: 14px; height: 14px; margin-left: 6px; margin-right: -2px; transition: transform .15s; }
+.btn:hover .btn-arrow { transform: translateX(2px); }
+
+.appstore {
+  display: inline-flex; align-items: center; gap: 10px;
+  height: 56px; padding: 0 22px 0 18px;
+  background: #000; color: #fff; border-radius: 14px;
+  text-decoration: none;
+  transition: transform .15s, box-shadow .15s;
+  box-shadow: 0 6px 20px rgba(0,0,0,.15);
+}
+.appstore:hover { transform: translateY(-1px); box-shadow: 0 10px 28px rgba(0,0,0,.2); }
+.appstore svg { width: 24px; height: 28px; }
+.appstore span { display: flex; flex-direction: column; font-size: 21px; font-weight: 600; line-height: 1; letter-spacing: -0.01em; }
+.appstore small { font-size: 11px; font-weight: 500; letter-spacing: 0; margin-bottom: 3px; opacity: .9; }
+.appstore-light { background: #fff; color: #000; box-shadow: 0 6px 20px rgba(0,0,0,.18); }
+
+/* ---------- Hero ---------- */
+.hero {
+  /* clip sideways only, so the widget can fly down out of the hero */
+  position: relative; overflow-x: clip; overflow-y: visible;
+  padding: 72px 0 96px;
+  /* Faint dot grid that fades out toward the edges, most visible
+     around the widget. A background layer, not a pseudo-element, so the
+     flying widget's stacking stays as it is. */
+  background:
+    radial-gradient(ellipse 75% 85% at 68% 45%, transparent 20%, var(--bg) 78%),
+    radial-gradient(circle, rgba(15, 26, 20, .14) 1px, transparent 1.4px) 0 0 / 16px 16px,
+    var(--bg);
+}
+.hero-inner { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 48px; align-items: center; }
+h1 { font-size: clamp(40px, 6vw, 68px); font-weight: 600; letter-spacing: -0.03em; }
+.accent { color: var(--green); }
+.lede { margin-top: 22px; font-size: 19px; color: var(--ink-2); max-width: 520px; }
+.cta-row { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; margin-top: 34px; }
+.free-note { margin-top: 18px; max-width: 440px; font-size: 14px; line-height: 1.5; color: var(--ink-3); }
+
+.hero-visual { position: relative; z-index: 5; display: flex; justify-content: center; perspective: 1400px; --p: 0; }
+/* Carries the hero widget down onto the phone as you scroll (script.js
+   sets its transform and --p, 0 in the hero to 1 on the phone). */
+.flyer { transform-style: preserve-3d; transform-origin: 0 0; will-change: transform; }
+/* Ground shadow: a soft gray pool under the widget, not tilted with it,
+   shrinking and fading a little as the widget floats up. */
+.hero-visual::after {
+  content: ""; position: absolute; z-index: -1;
+  left: 50%; bottom: -40px;
+  width: min(380px, 74vw); height: 46px;
+  border-radius: 50%;
+  /* Dense core under the near (left) corner, a softer tail cast off to
+     the right, all turned and slanted to follow the widget's tilt. */
+  background:
+    radial-gradient(closest-side at 36% 50%, rgba(0,0,0,.36), rgba(0,0,0,.12) 55%, rgba(0,0,0,0)),
+    radial-gradient(closest-side at 62% 60%, rgba(0,0,0,.14), rgba(0,0,0,0));
+  filter: blur(7px) opacity(max(0, 1 - var(--p) * 4));
+  transform: translateX(-46%) rotate(3.5deg) skewX(-24deg);
+  animation: ground 6s ease-in-out infinite;
+}
+@keyframes ground {
+  0%, 100% { transform: translateX(-46%) rotate(3.5deg) skewX(-24deg) scale(1); opacity: 1; }
+  50% { transform: translateX(-44%) rotate(3deg) skewX(-22deg) scale(.9); opacity: .78; }
+}
+
+/* Hero widget: tilted in 3D, gently floating, and leaning a little
+   further toward the pointer (script.js sets --px / --py). */
+.tile.float {
+  --rx: 10deg; --ry: -18deg; --rz: 4deg;
+  --px: 0; --py: 0;
+  --k: calc(1 - var(--p, 0)); /* tilt and float ease away as it lands */
+  transform-style: preserve-3d;
+  animation: float 6s ease-in-out infinite;
+}
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0)
+      rotateX(calc((var(--rx) + var(--py) * -6deg) * var(--k)))
+      rotateY(calc((var(--ry) + var(--px) * 8deg) * var(--k)))
+      rotateZ(calc(var(--rz) * var(--k)));
+  }
+  50% {
+    transform: translateY(calc(-12px * var(--k)))
+      rotateX(calc((var(--rx) - 3deg + var(--py) * -6deg) * var(--k)))
+      rotateY(calc((var(--ry) + 4deg + var(--px) * 8deg) * var(--k)))
+      rotateZ(calc((var(--rz) - 1deg) * var(--k)));
+  }
+}
+
+/* ---------- Widget tile (iOS-style small widget) ---------- */
+.tile {
+  --size: 200px;
+  width: var(--size); aspect-ratio: 1;
+  display: grid; place-items: center;
+  background: #fff;
+  border-radius: calc(var(--size) * .22);
+  box-shadow: 0 1px 2px rgba(15,26,20,.04), 0 12px 40px rgba(15,26,20,.08);
+}
+.tile .level { --s: calc(var(--size) * .86); }
+.tile-lg { --size: min(380px, 78vw); }
+
+/* ---------- The level widget ----------
+   Mirrors LiquidLevelRing.swift in the app: a glass sphere whose rim and
+   empty space are one soft surface, liquid that is pale at the waterline
+   and deep at the bottom, a faint wave behind the surface, and text that
+   turns from the status colour to white exactly at the waterline. */
+.level {
+  --s: 200px;
+  --level: 0;
+  --inner: calc(var(--s) * 0.948);
+  --wh: calc(var(--s) * 0.05);          /* front wave height */
+  --ww: calc(var(--inner) / 1.2);       /* front wave length: ~1.2 waves across */
+  --bwh: calc(var(--s) * 0.08);         /* back wave: taller… */
+  --bww: calc(var(--inner) / 1.08);     /* …and a little longer */
+  --surface: #c4f2d3; --middle: #74d193; --deep: #16863f;
+  position: relative;
+  width: var(--s); aspect-ratio: 1;
+  border-radius: 50%;
+  padding: calc(var(--s) * 0.026);
+  background: linear-gradient(to bottom, #eef4f2, #dae5e2);
+}
+.level[data-state="low"]  { --surface: #fdebb0; --middle: #f6c24d; --deep: #c27405; }
+.level[data-state="over"] { --surface: #fbcdcd; --middle: #ef7e7e; --deep: #be2c2c; }
+
+.level-inner {
+  position: relative; width: 100%; height: 100%;
+  border-radius: 50%; overflow: hidden;
+  isolation: isolate;
+}
+
+.liquid, .liquid-back {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  transition: height .9s cubic-bezier(.3,.7,.2,1), background .5s;
+}
+.level.empty .liquid, .level.empty .liquid-back { display: none; }
+
+/* Each wave is one continuous image four waves long, slid along by one
+   wave length and looped, so there are no tile seams. The solid fill under
+   it starts a little above the wave's lowest point so the two overlap. */
+.liquid-back {
+  z-index: 1;
+  height: calc(var(--level) * var(--inner) + var(--bwh) / 2);
+  background: color-mix(in srgb, var(--middle) 55%, transparent);
+  -webkit-mask: var(--wave) 0 0 / calc(var(--bww) * 4) var(--bwh) no-repeat,
+                linear-gradient(#000, #000) 0 calc(var(--bwh) * .8) / 100% 100% no-repeat;
+          mask: var(--wave) 0 0 / calc(var(--bww) * 4) var(--bwh) no-repeat,
+                linear-gradient(#000, #000) 0 calc(var(--bwh) * .8) / 100% 100% no-repeat;
+  animation: drift-back 14s linear infinite;
+}
+
+.liquid {
+  z-index: 3;
+  overflow: hidden;
+  height: calc(var(--level) * var(--inner) + var(--wh) / 2);
+  background: linear-gradient(to bottom,
+    var(--surface) 0,
+    var(--middle) calc(var(--s) * 0.1),
+    var(--deep) 100%);
+  -webkit-mask: var(--wave) 0 0 / calc(var(--ww) * 4) var(--wh) no-repeat,
+                linear-gradient(#000, #000) 0 calc(var(--wh) * .8) / 100% 100% no-repeat;
+          mask: var(--wave) 0 0 / calc(var(--ww) * 4) var(--wh) no-repeat,
+                linear-gradient(#000, #000) 0 calc(var(--wh) * .8) / 100% 100% no-repeat;
+  animation: drift 9s linear infinite;
+}
+.level {
+  --wave: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 10' preserveAspectRatio='none'><path d='M0 5C16 0 34 0 50 5S84 10 100 5S134 0 150 5S184 10 200 5S234 0 250 5S284 10 300 5S334 0 350 5S384 10 400 5V10H0Z'/></svg>");
+}
+@keyframes drift {
+  from { -webkit-mask-position: 0 0, 0 calc(var(--wh) * .8); mask-position: 0 0, 0 calc(var(--wh) * .8); }
+  to   { -webkit-mask-position: calc(var(--ww) * -1) 0, 0 calc(var(--wh) * .8); mask-position: calc(var(--ww) * -1) 0, 0 calc(var(--wh) * .8); }
+}
+@keyframes drift-back {
+  from { -webkit-mask-position: calc(var(--bww) * -1.6) 0, 0 calc(var(--bwh) * .8); mask-position: calc(var(--bww) * -1.6) 0, 0 calc(var(--bwh) * .8); }
+  to   { -webkit-mask-position: calc(var(--bww) * -.6) 0, 0 calc(var(--bwh) * .8); mask-position: calc(var(--bww) * -.6) 0, 0 calc(var(--bwh) * .8); }
+}
+
+/* Text: drawn twice. Deep colour on the glass, white inside the liquid
+   (clipped by the liquid's own wave mask, so it splits at the waterline). */
+.readout {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  height: var(--inner);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: calc(var(--s) * 0.04) calc(var(--s) * 0.1) 0;
+  color: var(--deep);
+  text-align: center;
+  white-space: nowrap;
+  transition: color .5s;
+}
+.readout.above { z-index: 2; }
+.readout.below { color: #fff; text-shadow: 0 calc(var(--s) * .005) calc(var(--s) * .016) color-mix(in srgb, var(--deep) 45%, transparent); }
+
+.amount {
+  font-size: calc(var(--s) * 0.25); font-weight: 500; letter-spacing: -0.02em; line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  display: flex; align-items: baseline; gap: calc(var(--s) * 0.006);
+}
+.amount sup { font-size: .46em; font-weight: 500; position: relative; top: -.02em; vertical-align: baseline; align-self: flex-start; margin-top: .14em; margin-right: -.03em; }
+.label { margin-top: calc(var(--s) * 0.005); font-size: calc(var(--s) * 0.078); font-weight: 600; }
+.status {
+  margin-top: calc(var(--s) * 0.1);
+  font-size: calc(var(--s) * 0.078); font-weight: 600;
+  display: inline-flex; align-items: center; gap: calc(var(--s) * 0.03);
+}
+.status::before { content: ""; width: calc(var(--s) * 0.04); height: calc(var(--s) * 0.04); border-radius: 50%; background: currentColor; }
+.status:empty { display: none; }
+
+/* ---------- Home Screen phone ----------
+   Sizes are in --u, one 280th of the phone's width, so the whole phone
+   scales as one piece. */
+.homescreen {
+  /* Subtle grayscale gradient: a soft light pool behind the phone over
+     a gray that deepens slightly toward the bottom right */
+  background:
+    radial-gradient(ellipse 50% 60% at 25% 50%, rgba(255, 255, 255, .95), transparent 75%),
+    linear-gradient(115deg, #ffffff 0%, #eeefee 40%, #cfd2d0 100%);
+}
+.homescreen-inner { display: grid; grid-template-columns: auto 1fr; gap: 72px; align-items: center; justify-content: center; }
+.homescreen-copy { max-width: 420px; }
+.homescreen-copy h2 { white-space: nowrap; }
+.homescreen-copy p { margin-top: 14px; font-size: 19px; color: var(--ink-2); }
+
+.phone {
+  --pw: min(280px, 74vw);
+  --u: calc(var(--pw) / 280);
+  width: var(--pw);
+  padding: calc(var(--u) * 10);
+  border-radius: calc(var(--u) * 50);
+  background: #1b1d1c;
+  box-shadow:
+    inset 0 0 0 calc(var(--u) * 2) #3a3d3b,
+    0 2px 4px rgba(0,0,0,.08),
+    0 30px 60px -20px rgba(0,0,0,.35);
+  justify-self: end;
+}
+.phone-screen {
+  position: relative;
+  border-radius: calc(var(--u) * 40);
+  overflow: hidden;
+  background: #8c9aa8;
+}
+.phone-screen img { display: block; width: 100%; height: auto; }
+/* The widget's spot in the screenshot (58,206 and 375px square on 920x2000),
+   left empty in the image so the widget can land there */
+.phone-slot {
+  position: absolute; left: 6.304%; top: 10.3%; width: 40.76%; aspect-ratio: 1;
+  border-radius: 22%;
+}
+/* Same shadow as the flying hero widget has once scaled down onto the phone */
+.phone-slot .tile {
+  --size: calc(var(--u) * 260 * .4076);
+  box-shadow: 0 1px 2px rgba(15,26,20,.04), 0 calc(var(--u) * 3.3) calc(var(--u) * 11) rgba(15,26,20,.08);
+}
+/* While the hero widget is flying in, the spot stays empty. Once it lands,
+   the phone's own widget takes over (so it moves with the phone while the
+   section holds still) and the flying one is hidden. */
+.fly-on .phone-slot .tile { visibility: hidden; }
+.fly-on.landed .phone-slot .tile { visibility: visible; }
+.fly-on.landed .flyer { visibility: hidden; }
+
+/* The pause after landing: the section's content sticks in place for a
+   short stretch of scrolling (script.js sets its top and --hold). */
+.homescreen-hold { height: 0; }
+.fly-on .homescreen-inner { position: sticky; }
+.fly-on .homescreen-hold { height: var(--hold, 0px); }
+/* Name under the widget, like "Clock" beside it in the screenshot */
+.phone-slot-label {
+  position: absolute; left: 26.68%; top: 30.45%; transform: translate(-50%, -50%);
+  font-size: calc(var(--u) * 7.4); font-weight: 500; line-height: 1; white-space: nowrap;
+  color: #fff; text-shadow: 0 0 calc(var(--u) * 3) rgba(0,0,0,.25);
+}
+.phone-island {
+  position: absolute; top: calc(var(--u) * 10); left: 50%; transform: translateX(-50%);
+  width: calc(var(--u) * 84); height: calc(var(--u) * 24); border-radius: 999px; background: #111;
+}
+
+/* ---------- Sections ---------- */
+.section { padding: 104px 0; scroll-margin-top: 64px; }
+.section-tint { background: #f2f3f2; } /* same gray as the Home Screen section */
+.section-head { text-align: center; max-width: 620px; margin: 0 auto 56px; }
+h2 { font-size: clamp(32px, 4.4vw, 48px); font-weight: 600; letter-spacing: -0.025em; }
+.section-head p { margin-top: 14px; font-size: 19px; color: var(--ink-2); }
+
+.states { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; align-items: start; }
+
+/* Each state sits on a panel tinted in its own colour. The widgets are
+   tilted different ways, bob gently out of step with one another, and
+   straighten up when hovered. The middle card rides a little higher. */
+.state {
+  --ry: 0deg; --rz: 0deg; --delay: 0s;
+  position: relative;
+  text-align: center; display: flex; flex-direction: column; align-items: center;
+  padding: 52px 24px 40px;
+  border-radius: 32px;
+  background: var(--panel);
+  overflow: hidden;
+}
+.state:nth-child(1) { --panel: linear-gradient(180deg, #e3f5e9, #f5fbf7 70%); --ry: 16deg;  --rz: -6deg; --bob: 0s; }
+.state:nth-child(2) { --panel: linear-gradient(180deg, #fcf1d6, #fefaf0 70%); --ry: -4deg;  --rz: 3deg;  --bob: -2s; margin-top: -28px; }
+.state:nth-child(3) { --panel: linear-gradient(180deg, #fbe4e4, #fdf6f6 70%); --ry: -16deg; --rz: 7deg;  --bob: -4s; }
+
+/* soft glow of the state colour behind the widget */
+.state::before {
+  content: ""; position: absolute; left: 50%; top: 30px;
+  width: 260px; height: 260px; transform: translateX(-50%);
+  border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, var(--glow), transparent);
+}
+.state:nth-child(1) { --glow: rgba(47,174,95,.22); }
+.state:nth-child(2) { --glow: rgba(246,194,77,.30); }
+.state:nth-child(3) { --glow: rgba(239,126,126,.26); }
+
+.state .tile {
+  --size: 210px;
+  position: relative;
+  margin-bottom: 34px;
+  transform: perspective(900px) rotateY(var(--ry)) rotateZ(var(--rz));
+  box-shadow: 0 1px 2px rgba(0,0,0,.05), 0 26px 36px -20px rgba(0,0,0,.35);
+  transition: transform .6s cubic-bezier(.2,.8,.2,1), box-shadow .6s;
+  animation: bob 6s ease-in-out infinite;
+  animation-delay: var(--bob);
+}
+.state:hover .tile {
+  transform: perspective(900px) rotateY(0) rotateZ(0) scale(1.05);
+  box-shadow: 0 1px 2px rgba(0,0,0,.05), 0 34px 44px -22px rgba(0,0,0,.4);
+}
+@keyframes bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -9px; } }
+
+.state h3, .state p { position: relative; }
+.state h3 { font-size: 21px; display: inline-flex; align-items: center; gap: 9px; }
+.state p { margin-top: 8px; color: var(--ink-2); max-width: 260px; }
+.dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.dot-ok { background: var(--green-2); }
+.dot-low { background: var(--amber); }
+.dot-over { background: var(--red); }
+
+/* ---------- Demo ---------- */
+.demo { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+.demo-copy > p { margin-top: 14px; font-size: 19px; color: var(--ink-2); max-width: 460px; }
+.demo-visual { display: flex; justify-content: center; }
+
+.segmented {
+  display: inline-flex; margin-top: 32px; padding: 4px;
+  background: #e5ece8; border-radius: 12px;
+}
+.segmented button {
+  font: inherit; font-size: 14px; font-weight: 600; color: var(--ink-2);
+  border: 0; background: transparent; cursor: pointer;
+  padding: 8px 16px; border-radius: 9px;
+  transition: background .15s, color .15s, box-shadow .15s;
+}
+.segmented button[aria-checked="true"] { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.1); }
+
+.slider-label {
+  display: flex; justify-content: space-between; align-items: baseline;
+  margin-top: 30px; max-width: 460px;
+  font-size: 15px; font-weight: 600; color: var(--ink-2);
+}
+.slider-label output { font-size: 22px; color: var(--ink); font-variant-numeric: tabular-nums; }
+
+input[type="range"] {
+  --pct: 15%;
+  -webkit-appearance: none; appearance: none;
+  width: 100%; max-width: 460px; height: 8px; margin: 14px 0 0;
+  border-radius: 999px; outline-offset: 6px;
+  background: linear-gradient(to right, var(--ink) 0 var(--pct), #d6dfda var(--pct) 100%);
+  cursor: pointer;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 26px; height: 26px; border-radius: 50%;
+  background: #fff; border: 0; box-shadow: 0 1px 2px rgba(0,0,0,.2), 0 4px 12px rgba(0,0,0,.15);
+}
+input[type="range"]::-moz-range-thumb {
+  width: 26px; height: 26px; border-radius: 50%;
+  background: #fff; border: 0; box-shadow: 0 1px 2px rgba(0,0,0,.2), 0 4px 12px rgba(0,0,0,.15);
+}
+.demo-status { margin-top: 22px; font-size: clamp(14px, 3.9vw, 16px); color: var(--ink-2); max-width: 460px; white-space: nowrap; }
+.demo-status strong { color: var(--ink); }
+
+/* ---------- Steps ---------- */
+.steps {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 0 32px;
+  margin-bottom: -40px; /* cancels the last row's spacing below */
+}
+/* Each step lines its diagram, number, title and text up with the same
+   rows in the other steps (subgrid). */
+.steps { --art-h: 84px; position: relative; }
+.steps li {
+  padding: 0 0 40px; /* space between rows of steps when they wrap */
+  display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0;
+  justify-items: start; align-content: start;
+}
+/* One hairline across the full browser width, through the numbers
+   (only when the four steps sit in one row) */
+#how { overflow-x: clip; }
+.steps::before {
+  content: ""; position: absolute; z-index: 1;
+  top: var(--art-h); left: calc(50% - 50vw); width: 100vw; height: 1px;
+  background: var(--rule);
+}
+
+/* Step diagrams: faint line drawings standing just above the line, left
+   edges aligned with the numbers. Strokes don't scale with the drawing,
+   so every diagram has the same line weight. */
+.step-art {
+  --art-ink: #b9c0bc;
+  position: relative;
+  width: 100%; height: var(--art-h);
+}
+.step-art svg {
+  position: absolute; left: 0; bottom: 28px; /* left edge in line with the title */
+  height: 56px; width: auto; overflow: visible;
+  fill: none; stroke: var(--art-ink); stroke-width: 1.5;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+.step-art svg * { vector-effect: non-scaling-stroke; }
+.step-art .thick { stroke-width: 1.5; } /* progress and slider fills: same weight as every other line */
+.step-art .dash { stroke-dasharray: 2 8; }
+.step-art .fill { fill: none; }
+.step-art .faint { opacity: .55; }
+.step-art .knob { fill: #fff; }
+.step-art text { stroke: none; fill: var(--art-ink); text-anchor: middle; font-family: var(--font); }
+.step-art .label { font-size: 12px; font-weight: 600; }
+.step-art .amount { font-size: 34px; font-weight: 500; letter-spacing: -0.02em; }
+
+/* Each diagram acts out its step on a gentle loop */
+.step-art [class*="a-"] { transform-box: fill-box; transform-origin: center; }
+
+/* 1. Download: arrow nudges down, progress bar fills */
+.a-arrow { animation: a-arrow 1.6s ease-in-out infinite; }
+@keyframes a-arrow { 0%, 100% { transform: translateY(-2px); } 50% { transform: translateY(3px); } }
+.a-progress { stroke-dasharray: 32 60; animation: a-progress 3.2s ease-in-out infinite; }
+@keyframes a-progress {
+  0% { stroke-dashoffset: 32; opacity: 1; }
+  70% { stroke-dashoffset: 0; opacity: 1; }
+  88%, 100% { stroke-dashoffset: 0; opacity: 0; }
+}
+
+/* 2. Connect: dots stream into the phone, the check pops */
+.a-flow { animation: a-flow 1s linear infinite; }
+@keyframes a-flow { to { stroke-dashoffset: -20; } }
+.a-check { animation: a-check 2.4s ease-in-out infinite; }
+@keyframes a-check { 0%, 60%, 100% { transform: scale(1); } 72% { transform: scale(1.18); } 84% { transform: scale(.96); } }
+
+/* 3. Budget: the slider glides between two amounts */
+.a-track { stroke-dasharray: 76 200; animation: a-track 4s ease-in-out infinite; }
+@keyframes a-track { 0%, 100% { stroke-dasharray: 52 200; } 50% { stroke-dasharray: 100 200; } }
+.a-knob { animation: a-knob 4s ease-in-out infinite; }
+@keyframes a-knob { 0%, 100% { transform: translateX(-24px); } 50% { transform: translateX(24px); } }
+
+/* 4. Add widget: icons jiggle like Home Screen edit mode, + pulses */
+.a-jiggle { animation: a-jiggle .32s ease-in-out infinite alternate; }
+.a-jiggle:nth-child(odd) { animation-delay: -.16s; }
+@keyframes a-jiggle { from { transform: rotate(-2.2deg); } to { transform: rotate(2.2deg); } }
+.a-plus { animation: a-plus 1.8s ease-in-out infinite; }
+@keyframes a-plus { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.25); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .step-art [class*="a-"] { animation: none; }
+}
+.step-num {
+  position: relative; z-index: 2;
+  display: inline-grid; place-items: center;
+  width: 26px; height: 26px; margin: -13px 0 16px; border-radius: 50%; /* centred on the line */
+  background: #fff; border: 1.5px solid var(--rule); color: var(--ink); /* 1.5px: a curve reads lighter than a straight 1px line */
+  font-size: 13px; font-weight: 600; line-height: 1;
+}
+.steps h3 { font-size: 20px; }
+.steps p { margin-top: 8px; font-size: 15px; line-height: 1.5; color: var(--ink-2); }
+
+/* ---------- Final CTA ---------- */
+.final {
+  padding: 112px 0 120px;
+  background: radial-gradient(900px 500px at 50% 0%, #3a3a3c 0%, #262628 55%, #1c1c1e 100%);
+  color: #fff; text-align: center;
+}
+.final-inner { display: flex; flex-direction: column; align-items: center; }
+.final-widget .tile { --size: 168px; margin-bottom: 40px; box-shadow: 0 2px 4px rgba(0,0,0,.12), 0 18px 40px -10px rgba(0,0,0,.35); }
+.final h2 { color: #fff; }
+.final p { margin-top: 14px; font-size: 19px; opacity: .85; margin-bottom: 34px; }
+
+/* ---------- Footer ---------- */
+.footer { padding: 28px 0; border-top: 1px solid var(--line); font-size: 14px; color: var(--ink-3); }
+.footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 16px 24px; flex-wrap: wrap; }
+.footer .brand { color: var(--brand); }
+.footer-links { display: flex; gap: 8px 24px; flex-wrap: wrap; }
+.footer-links a { color: var(--ink-2); text-decoration: none; }
+.footer-links a:hover { color: var(--ink); text-decoration: underline; }
+
+/* ---------- Is it safe? ---------- */
+/* Two columns on desktop: label, heading and policy link on the left,
+   the four points in a 2x2 grid on the right. */
+.safety {
+  margin-top: 56px;
+  padding: 40px;
+  border-radius: var(--radius);
+  border: 1px solid #dde2df;
+  /* Large, soft shadow pulled in with negative spread so it pools below */
+  box-shadow: 0 2px 4px rgba(15, 26, 20, .04), 0 40px 80px -24px rgba(15, 26, 20, .16);
+  /* Neutral: the Home Screen section's gray fading to white */
+  background:
+    radial-gradient(70% 110% at 100% 100%, rgba(255, 255, 255, .9), transparent 70%),
+    linear-gradient(135deg, #eceeed 0%, #f2f3f2 45%, #fbfbfb 100%);
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) 2fr;
+  grid-template-areas: "head points" "link points";
+  grid-template-rows: auto 1fr;
+  gap: 0 48px;
+  scroll-margin-top: 80px;
+}
+/* Faint dot grid, fading out toward the bottom right */
+.safety::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: radial-gradient(circle, rgba(15, 26, 20, .14) 1px, transparent 1.4px) 0 0 / 16px 16px;
+  -webkit-mask-image: linear-gradient(135deg, #000 10%, transparent 85%);
+  mask-image: linear-gradient(135deg, #000 10%, transparent 85%);
+  pointer-events: none;
+}
+.safety-head { grid-area: head; }
+.safety-label {
+  font-size: 13px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase;
+  color: var(--ink-2); /* 6.4:1 on the tint */
+}
+.safety h3 { margin-top: 6px; font-size: clamp(22px, 2.4vw, 28px); font-weight: 600; color: var(--ink); text-wrap: balance; }
+.safety ul {
+  grid-area: points;
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 32px;
+}
+.safety li { display: grid; grid-template-columns: auto 1fr; column-gap: 12px; row-gap: 4px; align-items: start; align-content: start; }
+.safety-icon {
+  grid-row: span 2;
+  width: 26px; height: 26px; margin-top: -1px;
+  display: grid; place-items: center;
+}
+.safety-icon svg { width: 24px; height: 24px; fill: none; stroke: #16863f; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.safety li strong { font-size: 16px; font-weight: 600; color: var(--ink); line-height: 1.35; max-width: 28ch; text-wrap: balance; }
+.safety li span:last-child { font-size: 15px; line-height: 1.5; color: var(--ink-2); max-width: 24ch; text-wrap: pretty; /* about 32 characters a line; 6.4:1 on the tint */ }
+.safety-link {
+  grid-area: link; align-self: end; justify-self: start;
+  margin-top: 24px;
+  font-size: 14px; font-weight: 600; color: var(--ink); /* 15:1 on the tint */
+  text-decoration: underline; text-decoration-color: rgba(15,26,20,.3); text-underline-offset: 3px;
+}
+.safety-link:hover { text-decoration-color: currentColor; }
+
+/* ---------- Simple text pages (Privacy, Terms) ---------- */
+.doc { padding: 72px 0 104px; }
+.doc .wrap { max-width: 720px; }
+.doc h1 { font-size: clamp(36px, 5vw, 52px); }
+.doc .doc-meta { margin-top: 12px; color: var(--ink-3); font-size: 15px; }
+.doc .doc-note {
+  margin-top: 28px; padding: 14px 18px; border-radius: 12px;
+  background: #fdf3dc; color: #7a4d03; font-size: 15px;
+}
+.doc h2 { font-size: 24px; margin-top: 44px; letter-spacing: -0.015em; }
+.doc p, .doc li { margin-top: 12px; font-size: 17px; color: var(--ink-2); line-height: 1.6; }
+.doc ul { padding-left: 22px; margin: 0; }
+.doc a { color: var(--green); }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1100px) {
+  .steps { grid-template-columns: repeat(2, 1fr); }
+  .steps::before { display: none; }
+  .step-art { border-bottom: 1px solid var(--rule); }
+}
+
+@media (max-width: 900px) {
+  .hero { padding: 40px 0 72px; }
+  .hero-inner, .demo { grid-template-columns: 1fr; gap: 48px; }
+  .hero-copy { text-align: center; }
+  .lede { margin-left: auto; margin-right: auto; }
+  .cta-row { justify-content: center; }
+  .demo-copy { text-align: center; }
+  .demo-copy > p, .slider-label, input[type="range"], .demo-status { margin-left: auto; margin-right: auto; }
+  .demo-visual { order: -1; }
+  .steps { grid-template-columns: 1fr; }
+  .section { padding: 80px 0; }
+  .tile-lg { --size: min(300px, 72vw); }
+  .float { --rx: 8deg; --ry: -12deg; --rz: 3deg; }
+  .free-note { margin-left: auto; margin-right: auto; }
+
+  /* Tap targets: at least 44px tall */
+  .btn-sm { height: 44px; padding: 0 18px; }
+  .segmented button { min-height: 44px; }
+
+  /* Three states: a row of three small widgets with captions beneath,
+     so all three colours fit on one screen */
+  .states { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .state { padding: 18px 4px 16px; border-radius: 20px; }
+  .state:nth-child(2) { margin-top: 0; }
+  .state:nth-child(1) { --ry: 8deg;  --rz: -3deg; }
+  .state:nth-child(2) { --ry: -2deg; --rz: 2deg; }
+  .state:nth-child(3) { --ry: -8deg; --rz: 3deg; }
+  .state::before { width: 120px; height: 120px; top: 6px; }
+  .state .tile { --size: min(92px, calc((100vw - 48px - 16px) / 3 - 14px)); margin-bottom: 12px; box-shadow: 0 1px 2px rgba(0,0,0,.05), 0 14px 20px -12px rgba(0,0,0,.35); }
+  .state h3 { font-size: 13px; gap: 5px; letter-spacing: -0.01em; white-space: nowrap; }
+  .state .dot { width: 7px; height: 7px; }
+  .state p { display: none; }
+
+  /* Home Screen phone: copy above, phone centred below */
+  .homescreen-inner { grid-template-columns: 1fr; gap: 40px; text-align: center; }
+  .homescreen-copy { margin: 0 auto; }
+  .phone { justify-self: center; }
+
+  /* Is it safe?: heading above a single column */
+  .safety {
+    padding: 28px 22px 30px;
+    grid-template-columns: 1fr;
+    grid-template-areas: "head" "points" "link";
+    grid-template-rows: auto;
+  }
+  .safety ul { margin-top: 24px; grid-template-columns: 1fr; gap: 22px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .float, .liquid, .liquid-back, .hero-visual::after, .state .tile { animation: none; }
+  .float { transform: rotateX(10deg) rotateY(-18deg) rotateZ(4deg); }
+  .liquid { transition: none; }
+  html { scroll-behavior: auto; }
+}
+
+/* ---------- Scroll reveal ----------
+   Only applies once script.js adds .reveal-on to <html>, so the page is
+   fully visible without JavaScript. */
+.reveal-on .reveal {
+  opacity: 0;
+  transition: opacity .35s ease;
+  transition-delay: var(--delay, 0ms);
+}
+.reveal-on .reveal.in { opacity: 1; }
+/* Shown at once, with no fade (the section a #link pointed to on load) */
+.reveal-on .reveal.instant { transition: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-on .reveal { opacity: 1; transition: none; }
+}

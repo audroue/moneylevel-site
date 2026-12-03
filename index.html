@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Money Level — Know if you're on budget at a glance</title>
+  <meta name="description" content="Money Level is a free iPhone app and Home Screen widget that shows what's left to spend this week or month. Green, you're good. Red, you're not." />
+
+  <!-- Sharing. og:image must be an absolute URL: update the domain if it changes. -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Money Level" />
+  <meta property="og:url" content="https://moneylevel.app/" />
+  <meta property="og:title" content="Money Level — Know if you're on budget at a glance" />
+  <meta property="og:description" content="A free iPhone app and widget that puts what's left to spend on your Home Screen. Green, you're good. Red, you're not." />
+  <meta property="og:image" content="https://moneylevel.app/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="The Money Level widget showing $1,705 left to spend, on track, beside the headline: Know if you're on budget. At a glance." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Money Level — Know if you're on budget at a glance" />
+  <meta name="twitter:description" content="A free iPhone app and widget that puts what's left to spend on your Home Screen. Green, you're good. Red, you're not." />
+  <meta name="twitter:image" content="https://moneylevel.app/og-image.png" />
+  <meta name="twitter:image:alt" content="The Money Level widget showing $1,705 left to spend, on track, beside the headline: Know if you're on budget. At a glance." />
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css?v=6" />
+</head>
+<body>
+
+  <!-- Nav -->
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a href="#" class="brand" aria-label="Money Level home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="wordmark"><span class="wm-light">Money</span>Level</span>
+      </a>
+      <a class="btn btn-dark btn-sm js-appstore" href="#">Download<svg class="btn-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <h1>Know if you're on budget.<br /><span class="accent">At a glance.</span></h1>
+          <p class="lede">
+            A free iPhone app and widget that puts what's left to spend on your Home Screen. Green, you're good. Red, you're not.
+          </p>
+          <div class="cta-row">
+            <a class="appstore js-appstore" href="#" aria-label="Download on the App Store">
+              <svg viewBox="0 0 384 512" aria-hidden="true"><path fill="currentColor" d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
+              <span><small>Download on the</small>App Store</span>
+            </a>
+          </div>
+          <p class="free-note">Free while we're new. We don't sell your data or show ads. Paid extras may come later; the widget stays free.</p>
+        </div>
+
+        <div class="hero-visual">
+          <div class="flyer">
+            <div class="tile tile-lg float">
+              <div class="level" data-budget="2000" data-spent="295"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- The widget on a Home Screen -->
+    <section class="section homescreen" id="home-screen">
+      <div class="wrap homescreen-inner">
+        <div class="phone">
+          <div class="phone-screen">
+            <img src="images/home-screen.webp" width="920" height="2000" loading="lazy" decoding="async"
+                 alt="An iPhone Home Screen with the Money Level widget showing $1,705 left to spend, on track, next to a Clock widget and other apps" />
+            <!-- Where the hero widget lands as you scroll (an empty spot in the screenshot) -->
+            <div class="phone-slot" aria-hidden="true">
+              <div class="tile"><div class="level" data-budget="2000" data-spent="295"></div></div>
+            </div>
+            <span class="phone-slot-label" aria-hidden="true">Money Level</span>
+            <div class="phone-island" aria-hidden="true"></div>
+          </div>
+        </div>
+        <div class="homescreen-copy">
+          <h2>Right where you look.</h2>
+          <p>Money Level sits on your Home Screen, so you see where you stand every time you unlock your phone. No app to open.</p>
+        </div>
+      </div>
+      <!-- Extra scroll room so the section can hold still for a moment once the widget lands -->
+      <div class="homescreen-hold" aria-hidden="true"></div>
+    </section>
+
+    <!-- Three states -->
+    <section class="section" id="states">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>One number. Three colors.</h2>
+          <p>A glance at your phone tells you exactly where you stand.</p>
+        </div>
+
+        <div class="states">
+          <article class="state">
+            <div class="tile"><div class="level" data-budget="2000" data-spent="295"></div></div>
+            <h3><span class="dot dot-ok"></span>On track</h3>
+            <p>Plenty left. Spend without second-guessing.</p>
+          </article>
+          <article class="state">
+            <div class="tile"><div class="level" data-budget="2000" data-spent="1357" data-status="low"></div></div>
+            <h3><span class="dot dot-low"></span>Spending fast</h3>
+            <p>Spending faster than your budget allows. Time to ease off a little.</p>
+          </article>
+          <article class="state">
+            <div class="tile"><div class="level" data-budget="2000" data-spent="2149"></div></div>
+            <h3><span class="dot dot-over"></span>Over budget</h3>
+            <p>You've gone past your limit, and you'll know right away.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive demo -->
+    <section class="section section-tint" id="try">
+      <div class="wrap demo">
+        <div class="demo-copy">
+          <h2>Watch it work.</h2>
+          <p>Drag the slider to spend some money. The level drops, the color shifts, and you never have to do the math.</p>
+
+          <div class="segmented" role="radiogroup" aria-label="Budget period">
+            <button type="button" role="radio" aria-checked="false" data-period="week" data-budget="1000">Weekly · $1,000</button>
+            <button type="button" role="radio" aria-checked="true" data-period="month" data-budget="2000">Monthly · $2,000</button>
+          </div>
+
+          <label class="slider-label" for="spent">
+            Spent so far <output id="spent-out">$1,200</output>
+          </label>
+          <input id="spent" type="range" min="0" max="4000" step="5" value="1200" />
+
+          <p class="demo-status" id="demo-status" aria-live="polite"></p>
+        </div>
+
+        <div class="demo-visual">
+          <div class="tile tile-lg">
+            <div class="level" id="demo-level" data-budget="2000" data-spent="1200"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="section" id="how">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Set up in a minute.</h2>
+          <p>Four steps, then you can stop thinking about it.</p>
+        </div>
+
+        <ol class="steps">
+          <li>
+            <div class="step-art" aria-hidden="true">
+              <!-- Phone with the app icon, and a download badge -->
+              <svg viewBox="64 8 117 144">
+                <g transform="translate(-20 0)">
+                  <rect x="88" y="14" width="64" height="132" rx="14"/>
+                  <path d="M113 25h14"/>
+                  <rect x="102" y="54" width="36" height="36" rx="9"/>
+                  <circle cx="120" cy="72" r="10"/>
+                  <path d="M112 73.5c2.7-2.2 5.3-2.2 8 0s5.3 2.2 8 0"/>
+                  <path d="M104 112h32"/>
+                  <path d="M104 112h32" class="thick a-progress"/>
+                  <circle cx="182" cy="42" r="15"/>
+                  <path d="M182 35v14M176 43.5l6 6 6-6" class="a-arrow"/>
+                </g>
+              </svg>
+            </div>
+            <span class="step-num" aria-hidden="true">1</span>
+            <h3>Download the app</h3>
+            <p>Free on the App Store, for iPhone.</p>
+          </li>
+          <li>
+            <div class="step-art" aria-hidden="true">
+              <!-- Bank and card linking to the phone -->
+              <svg viewBox="28 8 188 144">
+                <path d="M34 44 60 28l26 16zM36 49h48M45 54v22M55 54v22M65 54v22M75 54v22M34 81h52"/>
+                <rect x="32" y="98" width="56" height="34" rx="6"/>
+                <path d="M32 108h56M40 122h12"/>
+                <path d="M96 55c32 0 34 19 62 19M96 115c32 0 34-29 62-29" class="dash a-flow"/>
+                <rect x="164" y="32" width="48" height="96" rx="11"/>
+                <g class="a-check">
+                  <circle cx="188" cy="80" r="12"/>
+                  <path d="m182.5 80.5 4 4 7.5-8"/>
+                </g>
+              </svg>
+            </div>
+            <span class="step-num" aria-hidden="true">2</span>
+            <h3>Connect your bank</h3>
+            <p>Link your accounts and cards.<br class="br-wide" /> Spending is counted for you.</p>
+          </li>
+          <li>
+            <div class="step-art" aria-hidden="true">
+              <!-- Weekly / monthly switch, amount and slider -->
+              <svg viewBox="46 8 148 144">
+                <rect x="50" y="22" width="140" height="32" rx="16"/>
+                <rect x="124" y="27" width="61" height="22" rx="11" class="fill"/>
+                <text x="87" y="42.5" class="label">Week</text>
+                <text x="154.5" y="42.5" class="label">Month</text>
+                <text x="120" y="99" class="amount">$2,000</text>
+                <path d="M56 130h128"/>
+                <path d="M56 130h128" class="thick a-track"/>
+                <circle cx="132" cy="130" r="9" class="knob a-knob"/>
+              </svg>
+            </div>
+            <span class="step-num" aria-hidden="true">3</span>
+            <h3>Set your budget</h3>
+            <p>Weekly or monthly, any amount.</p>
+          </li>
+          <li>
+            <div class="step-art" aria-hidden="true">
+              <!-- Home Screen with the widget being added -->
+              <svg viewBox="66 8 108 144">
+                <!-- Phone centred at x 120; screen content has 14px margins
+                     each side, a 4-column grid of 15px icons on a 19px pitch,
+                     and the widget spans 2 × 2 -->
+                <rect x="70" y="12" width="100" height="136" rx="18"/>
+                <!-- edit-mode add button, top left of the screen -->
+                <g class="a-plus">
+                  <circle cx="91" cy="29" r="7"/>
+                  <path d="M91 25.5v7M87.5 29h7"/>
+                </g>
+                <g class="a-jiggle">
+                  <rect x="84" y="44" width="34" height="34" rx="9"/>
+                  <circle cx="101" cy="61" r="10"/>
+                  <path d="M93 62.5c2.7-2.2 5.3-2.2 8 0s5.3 2.2 8 0"/>
+                </g>
+                <rect x="122" y="44" width="15" height="15" rx="4" class="a-jiggle"/>
+                <rect x="141" y="44" width="15" height="15" rx="4" class="a-jiggle"/>
+                <rect x="122" y="63" width="15" height="15" rx="4" class="a-jiggle"/>
+                <rect x="141" y="63" width="15" height="15" rx="4" class="a-jiggle"/>
+                <rect x="84" y="82" width="15" height="15" rx="4" class="a-jiggle"/>
+                <rect x="103" y="82" width="15" height="15" rx="4" class="a-jiggle"/>
+                <rect x="122" y="82" width="15" height="15" rx="4" class="a-jiggle"/>
+                <rect x="141" y="82" width="15" height="15" rx="4" class="a-jiggle"/>
+                <rect x="84" y="126" width="72" height="12" rx="6"/>
+              </svg>
+            </div>
+            <span class="step-num" aria-hidden="true">4</span>
+            <h3>Add the widget</h3>
+            <p>Long-press your Home Screen,<br class="br-wide" /> tap <strong>Edit&nbsp;→&nbsp;Add&nbsp;Widget</strong>.</p>
+          </li>
+        </ol>
+
+        <div class="safety" id="safety">
+          <div class="safety-head">
+            <p class="safety-label">Is it safe?</p>
+            <h3>Your money stays exactly where it&nbsp;is.</h3>
+          </div>
+          <ul>
+            <li>
+              <!-- lock -->
+              <span class="safety-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg></span>
+              <strong>Your bank login stays with your&nbsp;bank</strong>
+              <span>You sign in through Plaid, the service thousands of finance apps use. We never see your&nbsp;password.</span>
+            </li>
+            <li>
+              <!-- eye -->
+              <span class="safety-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg></span>
+              <strong>Read-only</strong>
+              <span>It can see balances and transactions. It can't&nbsp;move a&nbsp;cent.</span>
+            </li>
+            <li>
+              <!-- price tag, struck through -->
+              <span class="safety-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.5 4.5v6.3c0 .5.2 1 .6 1.4l7.7 7.7a2 2 0 0 0 2.8 0l5.3-5.3a2 2 0 0 0 0-2.8l-7.7-7.7a2 2 0 0 0-1.4-.6H4.5a1 1 0 0 0-1 1z"/><circle cx="8" cy="9" r="1.3"/><path d="m3 21 18-18"/></svg></span>
+              <strong>Never sold, no ads</strong>
+              <span>Your transactions are used to work out your number, nothing&nbsp;else.</span>
+            </li>
+            <li>
+              <!-- broken link -->
+              <span class="safety-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m10.5 7.5 1.8-1.8a3.9 3.9 0 0 1 5.5 5.5L16 13"/><path d="m13.5 16.5-1.8 1.8a3.9 3.9 0 0 1-5.5-5.5L8 11"/><path d="M8 3v2.5M3 8h2.5M16 21v-2.5M21 16h-2.5"/></svg></span>
+              <strong>Disconnect anytime</strong>
+              <span>Unlink your bank and delete your data in one&nbsp;tap.</span>
+            </li>
+          </ul>
+          <a class="safety-link" href="privacy/">Read the privacy policy →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="final">
+      <div class="wrap final-inner">
+        <div class="final-widget">
+          <div class="tile"><div class="level" data-budget="2000" data-spent="295"></div></div>
+        </div>
+        <h2>Your budget, on your Home Screen.</h2>
+        <p>Free for iPhone.</p>
+        <a class="appstore appstore-light js-appstore" href="#" aria-label="Download on the App Store">
+          <svg viewBox="0 0 384 512" aria-hidden="true"><path fill="currentColor" d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
+          <span><small>Download on the</small>App Store</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span class="brand brand-sm"><span class="brand-mark" aria-hidden="true"></span><span class="wordmark"><span class="wm-light">Money</span>Level</span></span>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="privacy/">Privacy</a>
+        <a href="terms/">Terms</a>
+        <a href="mailto:info@moneylevel.app">info@moneylevel.app</a>
+      </nav>
+      <span>© <span id="year"></span> Money Level</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
